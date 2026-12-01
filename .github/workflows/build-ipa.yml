@@ -8,8 +8,8 @@ permissions:
 
 jobs:
   build:
-    # Pin to a specific hosted macOS image instead of the moving macos-latest alias.
-    runs-on: macos-14
+    # Pin to a supported hosted macOS image.
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - name: Check out app
