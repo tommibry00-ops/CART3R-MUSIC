@@ -160,7 +160,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
     for (final file in result.files) {
       final sourcePath = file.path;
       if (sourcePath == null) continue;
-      final extension = file.extension ?? 'audio';
       final safeName = '${DateTime.now().microsecondsSinceEpoch}_${file.name.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_')}';
       final destination = await File(sourcePath).copy('${musicDirectory.path}/$safeName');
       if (!tracks.contains(destination.path)) {
