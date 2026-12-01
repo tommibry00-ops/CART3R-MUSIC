@@ -10,6 +10,7 @@ settings:
     GENERATE_INFOPLIST_FILE: YES
     INFOPLIST_KEY_CFBundleDisplayName: CART3R MUSIC
     INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+    INFOPLIST_KEY_NSLocalNetworkUsageDescription: "CART3R MUSIC uses your local Wi-Fi network to transfer music from your computer."
     INFOPLIST_KEY_UILaunchScreen_Generation: YES
 targets:
   CART3R-MUSIC:
@@ -21,6 +22,7 @@ targets:
       properties:
         CFBundleDisplayName: CART3R MUSIC
         UIUserInterfaceStyle: Dark
+        NSLocalNetworkUsageDescription: "CART3R MUSIC uses your local Wi-Fi network to transfer music from your computer."
         UIBackgroundModes:
           - audio
     settings:
