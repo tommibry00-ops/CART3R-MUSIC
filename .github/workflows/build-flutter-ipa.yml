@@ -1,0 +1,68 @@
+name: Build Flutter iOS IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Check out app
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate iOS project files
+        working-directory: flutter_app
+        run: |
+          cp pubspec.yaml /tmp/cart3r-pubspec.yaml
+          cp lib/main.dart /tmp/cart3r-main.dart
+          flutter create --platforms=ios --project-name cart3r_music --org com.carter --overwrite .
+          cp /tmp/cart3r-pubspec.yaml pubspec.yaml
+          cp /tmp/cart3r-main.dart lib/main.dart
+          python3 - <<'PY'
+          import plistlib
+          from pathlib import Path
+          p = Path("ios/Runner/Info.plist")
+          data = plistlib.loads(p.read_bytes())
+          data["CFBundleDisplayName"] = "CART3R MUSIC"
+          data["UIBackgroundModes"] = ["audio"]
+          data["UIFileSharingEnabled"] = True
+          data["LSSupportsOpeningDocumentsInPlace"] = True
+          p.write_bytes(plistlib.dumps(data))
+          project = Path("ios/Runner.xcodeproj/project.pbxproj")
+          source = project.read_text()
+          source = source.replace("com.carter.cart3r_music", "com.carter.music")
+          project.write_text(source)
+          PY
+
+      - name: Resolve Flutter packages
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: Build unsigned iOS app
+        working-directory: flutter_app
+        run: flutter build ios --release --no-codesign --build-name=1.0.0 --build-number=1
+
+      - name: Package IPA
+        working-directory: flutter_app
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          /usr/bin/zip -r ../../CART3R-MUSIC-Flutter-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CART3R-MUSIC-Flutter-unsigned-IPA
+          path: flutter_app/CART3R-MUSIC-Flutter-unsigned.ipa
+          if-no-files-found: error
