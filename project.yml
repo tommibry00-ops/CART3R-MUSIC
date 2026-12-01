@@ -1,0 +1,30 @@
+name: CART3R-MUSIC
+options:
+  bundleIdPrefix: com.carter
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: CART3R MUSIC
+    INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+targets:
+  CART3R-MUSIC:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      properties:
+        CFBundleDisplayName: CART3R MUSIC
+        UIUserInterfaceStyle: Dark
+        UIBackgroundModes:
+          - audio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.carter.music
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGNING_ALLOWED: NO
