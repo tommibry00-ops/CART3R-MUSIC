@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="A simple offline music player for your own audio files.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>CART3R MUSIC</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CART3R MUSIC home">
+        <span class="brand-kicker">CART3R</span><span class="brand-name">MUSIC</span>
+      </a>
+      <button id="install-button" class="quiet-button hidden" type="button">Install app</button>
+    </header>
+
+    <main>
+      <section class="now-playing panel" aria-label="Now playing">
+        <div class="cover" id="cover-art"><span class="cover-glow"></span><span class="cover-glyph">〰</span><span class="cover-label">OFFLINE AUDIO</span></div>
+        <div class="track-info">
+          <div class="eyebrow">NOW PLAYING</div>
+          <h1 id="current-title">Nothing playing</h1>
+          <p id="current-artist">Import audio you own to get started</p>
+        </div>
+        <div class="timeline">
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+          <div class="time-labels"><span id="elapsed">0:00</span><span id="remaining">0:00</span></div>
+        </div>
+        <div class="transport">
+          <button id="shuffle" class="icon-button toggle" type="button" aria-label="Shuffle" title="Shuffle">⤨</button>
+          <button id="previous" class="icon-button" type="button" aria-label="Previous track" title="Previous">|◀</button>
+          <button id="play" class="play-button" type="button" aria-label="Play">▶</button>
+          <button id="next" class="icon-button" type="button" aria-label="Next track" title="Next">▶|</button>
+          <button id="repeat" class="icon-button toggle" type="button" aria-label="Repeat off" title="Repeat">↻</button>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+
+      <section class="library panel">
+        <div class="library-heading">
+          <div><div class="eyebrow">YOUR MUSIC</div><h2>Library</h2></div>
+          <label class="import-button" for="file-picker">＋ <span>Import songs</span></label>
+          <input id="file-picker" class="visually-hidden" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple>
+        </div>
+        <div class="library-tools">
+          <select id="playlist-filter" aria-label="Choose playlist"><option value="all">All songs</option></select>
+          <button id="new-playlist" class="text-button" type="button">＋ New playlist</button>
+          <input id="search" type="search" placeholder="Search songs" aria-label="Search songs">
+        </div>
+        <div class="playlist-chips" id="playlist-chips"></div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">♫</div><h3>Your music goes here</h3>
+          <p>Choose audio files from your device. They stay in this browser on this device for offline listening.</p>
+          <label class="import-button" for="file-picker">＋ <span>Choose audio files</span></label>
+        </div>
+        <ul id="track-list" class="track-list" aria-label="Songs"></ul>
+        <p class="storage-note">Your audio stays on this device. This player does not upload or include music.</p>
+      </section>
+    </main>
+    <footer>MADE FOR YOUR MUSIC <span>•</span> PLAYS OFFLINE AFTER IMPORT</footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
