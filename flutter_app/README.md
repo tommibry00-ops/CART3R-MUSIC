@@ -15,6 +15,13 @@ The first Flutter build is deliberately a clean baseline. Wi-Fi transfer and pla
 
 ## Build from Windows
 
-Open GitHub Actions, select **Build Flutter iOS IPA**, choose the `flutter-migration` branch, then run the workflow. Download the `CART3R-MUSIC-Flutter-unsigned-IPA` artifact and use Sideloadly to install the IPA.
+The recommended iOS build route is now Codemagic. The repository root contains `codemagic.yaml`, which creates the iOS project, builds the app without signing, and packages an unsigned IPA for Sideloadly.
 
-GitHub must provide a working macOS hosted runner for iOS compilation. Flutter does not remove Apple's Xcode requirement.
+1. Sign in to Codemagic using your GitHub account and authorize access to the `CART3R-MUSIC` repository.
+2. Add the repository as an app in Codemagic and select the `flutter-migration` branch.
+3. Choose the `cart3r-music-ios` workflow from `codemagic.yaml` and start a build.
+4. When it succeeds, download the `CART3R-MUSIC-Flutter-unsigned.ipa` artifact and install it with Sideloadly.
+
+No Apple signing certificate is configured in this workflow. The output is intended to be unsigned and then signed during your normal Sideloadly install process.
+
+The original Swift project and its GitHub Actions workflow on `main` have not been changed. GitHub Actions remains available on this branch as a fallback, but its macOS runner allocation has been unreliable.
